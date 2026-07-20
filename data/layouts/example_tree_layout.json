@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "layout_id": "fixed-example-six-trees-v1",
+  "synthetic": true,
+  "trees": [
+    {"tree_id": "added-01", "position": {"row": 8, "col": 18}, "species": "MEDIUM"},
+    {"tree_id": "added-02", "position": {"row": 8, "col": 29}, "species": "SMALL"},
+    {"tree_id": "added-03", "position": {"row": 20, "col": 6}, "species": "LARGE"},
+    {"tree_id": "added-04", "position": {"row": 14, "col": 42}, "species": "MEDIUM"},
+    {"tree_id": "added-05", "position": {"row": 28, "col": 6}, "species": "LARGE"},
+    {"tree_id": "added-06", "position": {"row": 28, "col": 42}, "species": "MEDIUM"}
+  ]
+}

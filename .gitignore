@@ -1,23 +1,117 @@
-### AL ###
-#Template for AL projects for Dynamics 365 Business Central
-#launch.json folder
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python and uv
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+*.so
+*.egg-info/
+.python-version.local
+.uv-cache/
+
+# Test, lint, type-check and coverage caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Build artifacts
+build/
+dist/
+
+# Application artifacts
+logs/
+*.log
+runs/
+exports/
+tmp/
+temp/
+*.tmp
+*.bak
+*.orig
+
+# Local ADK state and databases
+.adk/
+adk_apps/**/.adk/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Local diagnostic artifacts
+invalid_agent_output.json
+planner_completion.jsonl
+planner_revision_merge.jsonl
+llm_call_limit.json
+model_rate_limit.json
+mcp_tool_timeout.json
+tool_result_schema_error.json
+output_serialization_error.json
+
+# Project-internal planning documentation
+/docs/
+/AGENTS.md
+
+# JAX/XLA temporary and cache files
+.jax_cache/
+.xla_cache/
+.jax_compilation_cache/
+jax_cache/
+xla_cache/
+jax_compilation_cache/
+*.jax.tmp
+*.xla.tmp
+profiles/
+*.prof
+*.trace
+
+# Local secrets and credentials
+credentials.json
+client_secret*.json
+service-account*.json
+*.pem
+*.key
+
+# IDE and editor files
+.idea/
 .vscode/
-#Cache folder
-.alcache/
-#Symbols folder
-.alpackages/
-#Snapshots folder
-.snapshots/
-#Testing Output folder
-.output/
-#Extension App-file
-*.app
-#Rapid Application Development File
-rad.json
-#Translation Base-file
-*.g.xlf
-#License-files
-*.bclicense
-*.flf
-#Test results file
-TestResults.xml
+.vs/
+.fleet/
+*.code-workspace
+*.suo
+*.user
+*.swp
+*.swo
+*~
+
+# Presentation recordings and generated exports
+recordings/
+notebooklm-exports/
+presentations/generated/
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+
+# Windows system files
+Thumbs.db
+Desktop.ini
+desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Operating-system metadata
+.DS_Store

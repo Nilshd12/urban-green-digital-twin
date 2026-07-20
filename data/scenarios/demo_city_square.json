@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "scenario_id": "demo-city-square-v1",
+  "name": "Demo City Square",
+  "synthetic": true,
+  "width": 48,
+  "height": 48,
+  "cell_size_m": 2.0,
+  "default_material": "GRASS",
+  "material_regions": [
+    {"row_start": 0, "row_end": 3, "col_start": 0, "col_end": 48, "material": "ASPHALT"},
+    {"row_start": 13, "row_end": 22, "col_start": 11, "col_end": 37, "material": "PAVING"},
+    {"row_start": 22, "row_end": 26, "col_start": 0, "col_end": 48, "material": "PAVING"},
+    {"row_start": 26, "row_end": 35, "col_start": 11, "col_end": 37, "material": "PAVING"},
+    {"row_start": 3, "row_end": 13, "col_start": 23, "col_end": 26, "material": "PAVING"},
+    {"row_start": 35, "row_end": 48, "col_start": 23, "col_end": 26, "material": "PAVING"},
+    {"row_start": 15, "row_end": 20, "col_start": 3, "col_end": 9, "material": "PLANTING_AREA"},
+    {"row_start": 15, "row_end": 20, "col_start": 39, "col_end": 45, "material": "PLANTING_AREA"},
+    {"row_start": 29, "row_end": 34, "col_start": 3, "col_end": 9, "material": "PLANTING_AREA"},
+    {"row_start": 29, "row_end": 34, "col_start": 39, "col_end": 45, "material": "PLANTING_AREA"},
+    {"row_start": 7, "row_end": 11, "col_start": 16, "col_end": 21, "material": "SOIL"},
+    {"row_start": 7, "row_end": 11, "col_start": 28, "col_end": 33, "material": "SOIL"}
+  ],
+  "building_regions": [
+    {"row_start": 4, "row_end": 12, "col_start": 4, "col_end": 14, "height_m": 14.0},
+    {"row_start": 4, "row_end": 13, "col_start": 35, "col_end": 45, "height_m": 22.0},
+    {"row_start": 36, "row_end": 45, "col_start": 3, "col_end": 15, "height_m": 10.0},
+    {"row_start": 36, "row_end": 46, "col_start": 34, "col_end": 45, "height_m": 18.0}
+  ],
+  "important_path_regions": [
+    {"row_start": 22, "row_end": 26, "col_start": 0, "col_end": 48}
+  ],
+  "normal_path_regions": [
+    {"row_start": 3, "row_end": 22, "col_start": 23, "col_end": 26},
+    {"row_start": 26, "row_end": 48, "col_start": 23, "col_end": 26}
+  ],
+  "plantable_regions": [
+    {"row_start": 14, "row_end": 21, "col_start": 3, "col_end": 9},
+    {"row_start": 14, "row_end": 21, "col_start": 39, "col_end": 45},
+    {"row_start": 28, "row_end": 35, "col_start": 3, "col_end": 9},
+    {"row_start": 28, "row_end": 35, "col_start": 39, "col_end": 45},
+    {"row_start": 6, "row_end": 12, "col_start": 16, "col_end": 22},
+    {"row_start": 6, "row_end": 12, "col_start": 27, "col_end": 33}
+  ],
+  "utility_protection_regions": [
+    {"row_start": 12, "row_end": 28, "col_start": 29, "col_end": 31}
+  ],
+  "restricted_regions": [
+    {"row_start": 16, "row_end": 20, "col_start": 16, "col_end": 20},
+    {"row_start": 29, "row_end": 32, "col_start": 34, "col_end": 37}
+  ],
+  "existing_trees": [
+    {"tree_id": "existing-west-north", "position": {"row": 16, "col": 6}, "species": "SMALL"},
+    {"tree_id": "existing-east-north", "position": {"row": 18, "col": 42}, "species": "MEDIUM"},
+    {"tree_id": "existing-west-south", "position": {"row": 32, "col": 6}, "species": "MEDIUM"},
+    {"tree_id": "existing-east-south", "position": {"row": 32, "col": 42}, "species": "SMALL"}
+  ],
+  "simulation_config": {
+    "start_hour": 8.0,
+    "end_hour": 20.0,
+    "timestep_minutes": 30,
+    "seed": 42,
+    "backend": "jax",
+    "dtype": "float32",
+    "solar_peak_w_m2": 275.0,
+    "vegetation_cooling_peak_w_m2": 65.0,
+    "tree_cooling_peak_w_m2": 75.0,
+    "max_evap_cooling_w_m2": 140.0,
+    "max_shadow_length_m": 40.0,
+    "min_sun_altitude_deg": 8.0,
+    "hot_threshold_c": 50.0,
+    "stability_limit": 0.5
+  }
+}

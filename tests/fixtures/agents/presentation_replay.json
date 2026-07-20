@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0.0",
+  "fixture_id": "presentation-release-replay-v1",
+  "synthetic": true,
+  "verified_by": [
+    "tests/integration/agents/test_aha_mcp.py",
+    "tests/integration/mcp/test_domain_tools_stdio.py",
+    "tests/unit/agents/test_metric_payloads.py"
+  ],
+  "prompt": "Run the guided urban green planning workflow for scenario demo-city-square with 6 trees and a budget of 30000.",
+  "model_outputs": {
+    "coordinator_plan": {
+      "request_id": "presentation-request",
+      "workflow_steps": [
+        "scenario_and_baseline",
+        "planner",
+        "auditor",
+        "revision_if_required",
+        "climate_analysis",
+        "final_decision"
+      ],
+      "decision_summary": "Der geführte Ablauf nutzt Auditor und Klimaanalyse als Pflichtgates.",
+      "next_requested_action": "load_baseline_and_plan"
+    },
+    "urban_planner_initial": {
+      "trees": [
+        {"position": {"row": 8, "col": 18}, "species": "MEDIUM", "evidence_summary": "Pflanzbarer Standort nahe modellierter Wärmebelastung."},
+        {"position": {"row": 14, "col": 30}, "species": "SMALL", "evidence_summary": "Thermisch attraktiver Diagnosekandidat für die Leitungsprüfung."},
+        {"position": {"row": 23, "col": 10}, "species": "LARGE", "evidence_summary": "Thermisch attraktiver Diagnosekandidat für die Wegeprüfung."},
+        {"position": {"row": 14, "col": 42}, "species": "MEDIUM", "evidence_summary": "Räumlich verteilter pflanzbarer Standort."},
+        {"position": {"row": 28, "col": 6}, "species": "LARGE", "evidence_summary": "Räumlich verteilter pflanzbarer Standort."},
+        {"position": {"row": 28, "col": 42}, "species": "MEDIUM", "evidence_summary": "Räumlich verteilter pflanzbarer Standort."}
+      ],
+      "evidence_summary": "Der Vorentwurf übernimmt die vorgegebenen synthetischen Diagnosekandidaten.",
+      "assumptions": ["Synthetische Demonstrationsentscheidung ohne reale Planungsaussage."]
+    },
+    "auditor_initial": {
+      "assessment_summary": "Der Vorentwurf verletzt eine Leitungsschutzzone und einen freizuhaltenden Weg.",
+      "evidence_summary": "Die Ablehnung folgt vollständig dem deterministischen Validierungsbericht.",
+      "assumptions": ["Die synthetischen Kartenregeln sind für dieses Audit maßgeblich."]
+    },
+    "urban_planner_revision": {
+      "correction_request_id": "CR-001",
+      "replacements": [
+        {"rejected_tree_id": "planned-02", "position": {"row": 8, "col": 29}, "species": "SMALL", "evidence_summary": "Freier Ersatz außerhalb der Leitungsschutzzone."},
+        {"rejected_tree_id": "planned-03", "position": {"row": 20, "col": 6}, "species": "LARGE", "evidence_summary": "Freier Ersatz außerhalb des wichtigen Weges."}
+      ],
+      "evidence_summary": "Nur die vom Auditor beanstandeten Positionen werden ersetzt.",
+      "assumptions": ["Akzeptierte Bäume bleiben unverändert."]
+    },
+    "auditor_approval": {
+      "assessment_summary": "Das korrigierte Layout erfüllt den vollständigen deterministischen Audit.",
+      "evidence_summary": "Der aktuelle Validierungsbericht enthält keine Regelverletzung.",
+      "assumptions": ["Die synthetischen Kartenregeln sind für dieses Audit maßgeblich."]
+    },
+    "climate_analyst": {
+      "assessment_summary": "Die auditierte Variante verbessert die flächenbezogene Hitzewirkung im synthetischen Szenario.",
+      "trade_offs": [
+        {"topic": "Räumliche Wirkung", "assessment": "Die verteilte Pflanzung priorisiert robuste Flächenwirkung gegenüber lokaler Bündelung."},
+        {"topic": "Modellgrenze", "assessment": "Die Aussage bleibt auf die vereinfachte Demonstrationssimulation begrenzt."}
+      ],
+      "recommendation": "Die erfolgreich auditierte Variante eignet sich für die nachvollziehbare wissenschaftliche Demonstration.",
+      "evidence_summary": "Simulation, Zielfunktion und Szenarienvergleich stützen dieselbe Richtung.",
+      "assumptions": ["Die Auswertung beschreibt ausschließlich synthetische Modelldaten."]
+    }
+  },
+  "tool_results": {
+    "load_scenario": {"scenario_id": "demo-city-square-v1", "cell_size_m": 2.0},
+    "get_map_state": {"scenario_id": "demo-city-square-v1", "shape": [48, 48]},
+    "detect_heat_islands": {"heat_islands": [{"island_id": "synthetic-hotspot", "cell_count": 24, "area_m2": 96.0, "peak_temperature_c": 54.0, "mean_temperature_c": 48.0, "centroid": {"row": 14, "col": 24}, "row_min": 8, "row_max": 28, "col_min": 6, "col_max": 42, "cells": [{"row": 14, "col": 24}]}]},
+    "candidates": [
+      {"id": "candidate-08-18", "row": 8, "col": 18, "local_temperature_c": 51.0, "distance_to_important_path_m": 8.0},
+      {"id": "candidate-14-30", "row": 14, "col": 30, "local_temperature_c": 52.0, "distance_to_important_path_m": 6.0},
+      {"id": "candidate-23-10", "row": 23, "col": 10, "local_temperature_c": 50.0, "distance_to_important_path_m": 0.0},
+      {"id": "candidate-14-42", "row": 14, "col": 42, "local_temperature_c": 49.0, "distance_to_important_path_m": 10.0},
+      {"id": "candidate-28-06", "row": 28, "col": 6, "local_temperature_c": 49.5, "distance_to_important_path_m": 8.0},
+      {"id": "candidate-28-42", "row": 28, "col": 42, "local_temperature_c": 49.5, "distance_to_important_path_m": 8.0},
+      {"id": "candidate-08-29", "row": 8, "col": 29, "local_temperature_c": 48.0, "distance_to_important_path_m": 8.0},
+      {"id": "candidate-20-06", "row": 20, "col": 6, "local_temperature_c": 48.5, "distance_to_important_path_m": 6.0}
+    ],
+    "audits": [
+      {
+        "valid": false,
+        "violations": [
+          {"code": "UTILITY_PROTECTION_OCCUPIED", "tree_id": "planned-02", "position": {"row": 14, "col": 30}, "description_de": "Leitungsschutzzone belegt.", "measured_value": 0.0, "allowed_limit": 2.0, "unit": "m", "correction_de": "Außerhalb der Schutzzone verschieben."},
+          {"code": "IMPORTANT_PATH_OCCUPIED", "tree_id": "planned-03", "position": {"row": 23, "col": 10}, "description_de": "Freizuhaltender wichtiger Weg belegt.", "measured_value": 0.0, "allowed_limit": 2.0, "unit": "m", "correction_de": "Außerhalb des Weges verschieben."}
+        ]
+      },
+      {"valid": true, "violations": []},
+      {"valid": true, "violations": []}
+    ],
+    "metric_profiles": {
+      "baseline": {"mean": 41.1, "p95": 52.0, "hot_area_m2": 2700.0, "path_mean": 47.0, "shade": 0.03, "added_trees": 0},
+      "planner": {"mean": 40.8, "p95": 51.9, "hot_area_m2": 2600.0, "path_mean": 46.8, "shade": 0.08, "added_trees": 6},
+      "optimized": {"mean": 40.6, "p95": 51.8, "hot_area_m2": 2500.0, "path_mean": 46.7, "shade": 0.1, "added_trees": 6}
+    },
+    "optimizer": {
+      "run_id": "presentation-optimized-layout",
+      "example_score": 0.2,
+      "score": 0.28,
+      "cost_units": 15000.0,
+      "layout": [
+        {"tree_id": "optimized-01", "position": {"row": 8, "col": 9}, "species": "SMALL"},
+        {"tree_id": "optimized-02", "position": {"row": 8, "col": 14}, "species": "SMALL"},
+        {"tree_id": "optimized-03", "position": {"row": 8, "col": 19}, "species": "SMALL"},
+        {"tree_id": "optimized-04", "position": {"row": 14, "col": 9}, "species": "SMALL"},
+        {"tree_id": "optimized-05", "position": {"row": 14, "col": 14}, "species": "SMALL"},
+        {"tree_id": "optimized-06", "position": {"row": 14, "col": 19}, "species": "SMALL"}
+      ]
+    },
+    "evaluation": {"valid": true, "objective": {"total_score": 0.24, "components": [{"name": "mean_temperature_12_18", "baseline_value": 41.1, "layout_value": 40.8, "unit": "°C"}]}},
+    "planner_comparison": {"definition": "layout_minus_baseline", "mean_temperature_k": -0.3, "p95_temperature_k": -0.1, "hot_area_m2": -100.0, "path_temperature_k": -0.2},
+    "optimized_comparison": {"definition": "layout_minus_baseline", "mean_temperature_k": -0.5, "p95_temperature_k": -0.2, "hot_area_m2": -200.0, "path_temperature_k": -0.3}
+  }
+}

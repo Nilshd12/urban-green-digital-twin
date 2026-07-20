@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "fixture_id": "agent-aha-case-v1",
+  "synthetic": true,
+  "scenario_id": "demo-city-square-v1",
+  "description_de": "Absichtlich fehlerhafter Vorentwurf zur Demonstration der unabhängigen Audit- und Korrekturschleife.",
+  "initial_proposal": {
+    "proposal_id": "agent-layout-v1",
+    "revision": 0,
+    "trees": [
+      {"tree_id": "added-01", "position": {"row": 8, "col": 18}, "species": "MEDIUM", "expected_cost_units": 4000, "source_candidate_id": "guided-hotspot-01", "evidence_summary": "Pflanzbarer Standort nahe einer modellierten Wärmebelastung."},
+      {"tree_id": "added-02", "position": {"row": 14, "col": 30}, "species": "SMALL", "expected_cost_units": 2500, "source_candidate_id": "guided-conflict-utility", "evidence_summary": "Thermisch attraktiver Diagnosekandidat; bewusst zur unabhängigen Leitungsprüfung vorgelegt."},
+      {"tree_id": "added-03", "position": {"row": 23, "col": 10}, "species": "LARGE", "expected_cost_units": 6000, "source_candidate_id": "guided-conflict-path", "evidence_summary": "Thermisch attraktiver Diagnosekandidat; bewusst zur unabhängigen Wegprüfung vorgelegt."},
+      {"tree_id": "added-04", "position": {"row": 14, "col": 42}, "species": "MEDIUM", "expected_cost_units": 4000, "source_candidate_id": "guided-hotspot-04", "evidence_summary": "Räumlich verteilter pflanzbarer Standort."},
+      {"tree_id": "added-05", "position": {"row": 28, "col": 6}, "species": "LARGE", "expected_cost_units": 6000, "source_candidate_id": "guided-hotspot-05", "evidence_summary": "Räumlich verteilter pflanzbarer Standort."},
+      {"tree_id": "added-06", "position": {"row": 28, "col": 42}, "species": "MEDIUM", "expected_cost_units": 4000, "source_candidate_id": "guided-hotspot-06", "evidence_summary": "Räumlich verteilter pflanzbarer Standort."}
+    ]
+  },
+  "corrected_proposal": {
+    "proposal_id": "agent-layout-v2",
+    "revision": 1,
+    "replaces_only": ["added-02", "added-03"],
+    "trees": [
+      {"tree_id": "added-01", "position": {"row": 8, "col": 18}, "species": "MEDIUM", "expected_cost_units": 4000, "source_candidate_id": "guided-hotspot-01", "evidence_summary": "Unbeanstandeter Standort aus Version 1."},
+      {"tree_id": "added-02", "position": {"row": 8, "col": 29}, "species": "SMALL", "expected_cost_units": 2500, "source_candidate_id": "guided-replacement-utility", "evidence_summary": "Ersatz außerhalb der Leitungsschutzzone."},
+      {"tree_id": "added-03", "position": {"row": 20, "col": 6}, "species": "LARGE", "expected_cost_units": 6000, "source_candidate_id": "guided-replacement-path", "evidence_summary": "Ersatz außerhalb des freizuhaltenden Hauptwegs."},
+      {"tree_id": "added-04", "position": {"row": 14, "col": 42}, "species": "MEDIUM", "expected_cost_units": 4000, "source_candidate_id": "guided-hotspot-04", "evidence_summary": "Unbeanstandeter Standort aus Version 1."},
+      {"tree_id": "added-05", "position": {"row": 28, "col": 6}, "species": "LARGE", "expected_cost_units": 6000, "source_candidate_id": "guided-hotspot-05", "evidence_summary": "Unbeanstandeter Standort aus Version 1."},
+      {"tree_id": "added-06", "position": {"row": 28, "col": 42}, "species": "MEDIUM", "expected_cost_units": 4000, "source_candidate_id": "guided-hotspot-06", "evidence_summary": "Unbeanstandeter Standort aus Version 1."}
+    ]
+  }
+}
