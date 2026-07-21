@@ -1,6 +1,6 @@
 # Urban Green Digital Twin
 
-„Urban Green Digital Twin – Agentenbasierte Optimierung von Baumstandorten zur Reduktion urbaner Hitzebelastung“ ist ein universitäres Abschlussprojekt. Es ist eine ausschließlich synthetische, wissenschaftliche Demonstrationssimulation und keine reale stadtklimatische oder bauliche Planungssoftware.
+„Urban Green Digital Twin – Agentenbasierte Optimierung von Baumstandorten zur Reduktion urbaner Hitzebelastung“ 
 
 ## Aktueller Stand
 
