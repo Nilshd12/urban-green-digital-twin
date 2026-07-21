@@ -42,6 +42,36 @@ Die numerische Simulation und der Referenzoptimierer bleiben vollständig
 regel- und simulationsbasiert und sind keine KI-Agenten. A2A ist nicht
 Bestandteil des aktuellen Systems.
 
+## Technologien und Werkzeuge
+
+Die folgende Übersicht nennt die direkt eingesetzten Laufzeit-, Entwicklungs-
+und Protokollwerkzeuge. Transitive Python-Abhängigkeiten sind vollständig in
+`uv.lock` gesperrt.
+
+| Technologie/Werkzeug | Verwendung im Projekt |
+|---|---|
+| Python 3.12 | Anwendung, Agentenworkflow, Simulation, MCP-Server und Skripte |
+| uv | Projekt-, Python- und Dependency-Management sowie projektlokale `.venv` |
+| JAX | Primäres numerisches Backend; CPU-`float32`, `jit` und `lax.scan` |
+| NumPy | Nur explizit gewähltes Referenzbackend, kein automatischer Fallback |
+| Google Agent Development Kit (`google-adk`) | Lokale Agenten, Runner, Sessions, Toolsets und strukturierte Ausgaben |
+| Gemini | Sprachmodell im ausdrücklich gewählten Live-Modus |
+| Model Context Protocol (`mcp`) | Lokale, rollenbeschränkte Simulations- und Kartenwerkzeuge über STDIO |
+| Streamlit | Lokale Weboberfläche und Agenten-Cockpit |
+| Plotly | Interaktive Rasterkarten, Heatmaps, Schatten, Zeitverläufe und Vergleiche |
+| Pydantic | Domänenmodelle, Toolverträge und validierte Agentenausgaben |
+| pydantic-settings | Typisierte Konfiguration aus Umgebung und lokaler `.env` |
+| pytest und pytest-asyncio | Unit-, Integrations-, Vertrags- und Offline-E2E-Tests |
+| Ruff | Linting und Formatierung |
+| Hatchling | Build-Backend für das Python-Paket |
+| PowerShell und POSIX-Shell | Portable lokale Start-, Diagnose- und Demoskripte |
+| Git/GitHub | Versionsverwaltung und vorgesehene Abgabe des Quellcodes |
+| JSON, JSON Lines und NPZ | Szenarien, strukturierte Ereignisse und kompakte numerische Run-Artefakte |
+
+Der implementierte Agentenverbund verwendet MCP. A2A wird nicht eingesetzt,
+weil alle Agenten lokal innerhalb desselben kontrollierten ADK-Workflows
+ausgeführt werden.
+
 ## Voraussetzungen
 
 - Windows 11 x86-64 als Referenzplattform;
@@ -56,6 +86,10 @@ uv sync --locked
 ```
 
 `uv` verwendet die in `.python-version` festgelegte Python-Version 3.12 und legt die Umgebung projektlokal unter `.venv` an.
+`pyproject.toml` und `uv.lock` sind die verbindlichen Dependency-Dateien. Die
+zusätzliche `requirements.txt` bildet die direkten Laufzeitabhängigkeiten für
+Abgabe- und Prüfwerkzeuge ab; installiert wird weiterhin reproduzierbar mit
+`uv sync --locked`.
 
 ## Konfiguration
 
@@ -69,6 +103,18 @@ konfigurierte Gemini-Modell; Fehler wechseln niemals automatisch zu Demo.
 Alle Variablen und sicheren Grenzwerte stehen in `.env.example`.
 
 ## Agentenworkflow
+
+Die vier versionierten Agentenanweisungen liegen als Markdown-Dateien unter
+`src/urban_green_digital_twin/agents/prompts/`:
+
+- `coordinator.md` – Workflowsteuerung und Abschlussentscheidung;
+- `planner.md` – Auswahl und Revision von Baumstandorten;
+- `auditor.md` – unabhängige Constraint- und Reproduzierbarkeitsprüfung;
+- `climate_analyst.md` – kennzahlenbasierter Szenarienvergleich.
+
+Die ausführbaren ADK-Adapter liegen unter `adk_apps/urban_green_live/`; die
+strukturierten Agentenverträge und der gemeinsame Ablauf liegen im Paket
+`urban_green_digital_twin.agents`.
 
 Reproduzierbarer Offline-Aha-Fall:
 
